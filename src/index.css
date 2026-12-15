@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Yeseva One', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f3eee5;
+  --color-paper-50: #fcfaf6;
+  --color-paper-100: #f6f1e8;
+  --color-paper-200: #e9e1d2;
+  --color-ink: #1c1414;
+  --color-ink-muted: #5f524e;
+  --color-wine: #6b1120;
+  --color-wine-dark: #4f0b17;
+  --color-wine-soft: #962236;
+  --color-border-warm: #dbd1c0;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(rgba(107, 17, 32, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(233, 225, 210, 0.25) 100%);
+    background-size: 24px 24px, 100% 100%;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile scrapbook paper sheet matching the poster moodboard */
+.paper-sheet {
+  background-color: var(--color-paper-50);
+  border: 1px solid var(--color-border-warm);
+  box-shadow:
+    0 1px 2px rgba(28, 20, 20, 0.04),
+    0 12px 32px -12px rgba(28, 20, 20, 0.11);
+}
+
+/* Editorial dashed cut-line border inspired by the birthday poster */
+.cutline-sheet {
+  background-color: var(--color-paper-50);
+  border: 1.5px dashed rgba(28, 20, 20, 0.34);
+  box-shadow:
+    0 1px 2px rgba(28, 20, 20, 0.04),
+    0 14px 36px -14px rgba(28, 20, 20, 0.12);
+}
+
+/* Burgundy ambient glow on cards that expands smoothly on hover */
+.card-wine-hover {
+  border-color: rgba(107, 17, 32, 0.26);
+  box-shadow:
+    0 0 18px -4px rgba(107, 17, 32, 0.22),
+    0 8px 22px -12px rgba(107, 17, 32, 0.16);
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-wine-hover:hover {
+  border-color: rgba(107, 17, 32, 0.56);
+  box-shadow:
+    0 0 0 1px rgba(107, 17, 32, 0.16),
+    0 0 36px -2px rgba(107, 17, 32, 0.42),
+    0 16px 36px -10px rgba(107, 17, 32, 0.28);
+}
+
+/* Burgundy ambient glow on main display headings that expands on hover */
+.heading-wine-glow {
+  text-shadow: 0 0 14px rgba(107, 17, 32, 0.24);
+  transition:
+    text-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heading-wine-glow:hover {
+  text-shadow:
+    0 0 28px rgba(107, 17, 32, 0.54),
+    0 0 10px rgba(107, 17, 32, 0.34);
+}
+
+/* Soft, diffused burgundy glow for the 3D chrome INVITATION image */
+.invitation-wine-glow {
+  filter: drop-shadow(0 6px 18px rgba(107, 17, 32, 0.2));
+  transition:
+    filter 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.invitation-wine-glow:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 8px 28px rgba(107, 17, 32, 0.36));
+}
+
+/* Realistic drop shadow for die-cut scrapbook stickers */
+.sticker-shadow {
+  filter: drop-shadow(0 8px 14px rgba(28, 20, 20, 0.16));
+}
+
+.sticker-shadow-soft {
+  filter: drop-shadow(0 4px 8px rgba(28, 20, 20, 0.12));
+}
+
+/* Semi-translucent masking tape for pinning the poster */
+.masking-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(241, 232, 212, 0.72),
+    rgba(249, 244, 232, 0.88),
+    rgba(238, 228, 206, 0.74)
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(28, 20, 20, 0.08);
+  box-shadow: 0 2px 5px rgba(28, 20, 20, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "22 Birthday — Приглашение и Вишлист",
+  "description": "Приглашение на девичник в честь 22-летия, расписание вечера и интерактивный вишлист с бронированием подарков.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
