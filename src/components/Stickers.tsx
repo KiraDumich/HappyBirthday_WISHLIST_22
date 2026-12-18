@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {Scissors} from 'lucide-react';
+import {assetUrl} from '../lib/assets';
 
 interface StickerProps {
   src: string;
@@ -21,7 +22,7 @@ export function Sticker({src, alt = '', className = '', eager = false}: StickerP
 
   return (
     <img
-      src={src}
+      src={assetUrl(src)}
       alt={alt}
       aria-hidden={alt === '' ? true : undefined}
       draggable={false}

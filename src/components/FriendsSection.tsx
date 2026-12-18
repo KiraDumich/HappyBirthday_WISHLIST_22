@@ -1,6 +1,7 @@
 import {useCallback, useRef, useState, type TouchEvent} from 'react';
 import {ChevronLeft, ChevronRight, X} from 'lucide-react';
 import {FRIENDS, type FriendProfile} from '../data/friends';
+import {assetUrl} from '../lib/assets';
 import {Sticker} from './Stickers';
 
 export function FriendsSection() {
@@ -90,7 +91,7 @@ export function FriendsSection() {
                 className="relative flex items-center justify-center w-full h-72 sm:h-80 mb-5 bg-[var(--color-paper-100)]/60 border border-[var(--color-border-warm)]/70 p-3"
               >
                 <img
-                  src={current.photo}
+                  src={assetUrl(current.photo)}
                   alt={current.name}
                   draggable={false}
                   referrerPolicy="no-referrer"
@@ -191,7 +192,7 @@ export function FriendsSection() {
 
             <div className="flex justify-center mb-4">
               <img
-                src={selectedFriend.photo}
+                src={assetUrl(selectedFriend.photo)}
                 alt={selectedFriend.name}
                 referrerPolicy="no-referrer"
                 className="max-h-[60vh] w-auto object-contain sticker-shadow"

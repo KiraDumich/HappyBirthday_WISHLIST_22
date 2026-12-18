@@ -44,8 +44,8 @@ export default function App() {
   const groupedWishes = useMemo(() => {
     const map: Record<WishCategory, WishItem[]> = {
       certificates: [],
-      wb: [],
-      ozon: [],
+      marketplaces: [],
+      farpost: [],
     };
     for (const item of WISHES) {
       map[item.category].push(item);
@@ -238,8 +238,8 @@ export default function App() {
                 [
                   {id: 'all', label: 'Все разделы'},
                   {id: 'certificates', label: 'Сертификаты'},
-                  {id: 'wb', label: 'Wildberries'},
-                  {id: 'ozon', label: 'OZON'},
+                  {id: 'marketplaces', label: 'Wildberries / OZON'},
+                  {id: 'farpost', label: 'FarPost'},
                 ] as const
               ).map((tab) => {
                 const isActive = activeFilter === tab.id;

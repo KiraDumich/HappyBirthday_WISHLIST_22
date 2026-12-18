@@ -31,15 +31,34 @@ export function sanitizeSupabaseUrl(rawUrl: string): string {
     return '';
   }
 
-  return cleaned;
+  // Strip accidental /rest/v1 or other path suffixes so Supabase JS always gets the project root URL
+  try {
+    const parsed = new URL(cleaned);
+    return parsed.origin;
+  } catch {
+    return cleaned.replace(/\/rest\/v1$/i, '');
+  }
 }
 
 /**
- * Cleans accidental quotes or whitespace from an anon/publishable key.
+ * Cleans accidental quotes, whitespace, or pasted labels (e.g. "publishable_key sb_publishable_...")
+ * from an anon/publishable key.
  */
 function sanitizeKey(rawKey: string): string {
   if (!rawKey) return '';
-  return rawKey.trim().replace(/^["'`]+/, '').replace(/["'`]+$/, '').trim();
+  const cleaned = rawKey.trim().replace(/^["'`]+/, '').replace(/["'`]+$/, '').trim();
+
+  const publishableMatch = cleaned.match(/sb_publishable_[A-Za-z0-9_-]+/);
+  if (publishableMatch?.[0]) {
+    return publishableMatch[0];
+  }
+
+  const jwtMatch = cleaned.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
+  if (jwtMatch?.[0]) {
+    return jwtMatch[0];
+  }
+
+  return cleaned;
 }
 
 /**

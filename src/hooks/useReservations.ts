@@ -38,6 +38,35 @@ function writeLocalReservations(map: Record<string, LocalReservationRecord>) {
   }
 }
 
+function formatSupabaseError(err: unknown, fallback: string): string {
+  const errorObj = err as {code?: string; message?: string; details?: string; status?: number} | null;
+  const code = String(errorObj?.code ?? '');
+  const message = String(errorObj?.message ?? '').toLowerCase();
+  const status = Number(errorObj?.status ?? 0);
+
+  if (message.includes('secret api key') || message.includes('forbidden use of secret')) {
+    return 'В настройках указан Secret key (sb_secret_...). Для сайта нужен Publishable key (sb_publishable_...).';
+  }
+
+  if (status === 401 || message.includes('invalid api key') || message.includes('no api key')) {
+    return 'Неверный ключ Supabase (проверь VITE_SUPABASE_ANON_KEY в настройках деплоя).';
+  }
+
+  if (code === '42501' || message.includes('row-level security') || message.includes('permission denied')) {
+    return 'Supabase заблокировал запись (проверь RLS-политики таблицы reservations).';
+  }
+
+  if (code === '42P01' || code === 'PGRST205' || status === 404) {
+    return 'Таблица reservations не найдена или неверный URL базы (убери /rest/v1/ в конце адреса).';
+  }
+
+  if (message.includes('failed to fetch') || message.includes('networkerror') || message.includes('load failed')) {
+    return 'Не удалось подключиться к Supabase. Проверь интернет или VPN и попробуй ещё раз.';
+  }
+
+  return fallback;
+}
+
 export function useReservations() {
   const [reservedIds, setReservedIds] = useState<Set<string>>(() => new Set());
   const [isLoading, setIsLoading] = useState(true);
@@ -81,7 +110,12 @@ export function useReservations() {
     } catch (err) {
       if (!mountedRef.current) return;
       console.error('Failed to load reservations:', err);
-      setLoadError('Не удалось загрузить актуальные брони. Попробуйте обновить список.');
+      setLoadError(
+        formatSupabaseError(
+          err,
+          'Не удалось загрузить актуальные брони. Попробуйте обновить список.',
+        ),
+      );
     } finally {
       if (mountedRef.current && !silent) {
         setIsLoading(false);
@@ -314,7 +348,10 @@ export function useReservations() {
         console.error('Failed to reserve gift:', err);
         return {
           ok: false,
-          error: 'Не удалось сохранить бронь. Проверь интернет и попробуй ещё раз.',
+          error: formatSupabaseError(
+            err,
+            'Не удалось сохранить бронь. Проверь интернет и попробуй ещё раз.',
+          ),
         };
       } finally {
         inFlightRef.current = false;
@@ -433,7 +470,7 @@ export function useReservations() {
         console.error('Failed to cancel reservation:', err);
         return {
           ok: false,
-          error: 'Не удалось снять бронь. Попробуй чуть позже.',
+          error: formatSupabaseError(err, 'Не удалось снять бронь. Попробуй чуть позже.'),
         };
       } finally {
         inFlightRef.current = false;

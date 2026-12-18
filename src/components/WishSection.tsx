@@ -1,5 +1,6 @@
 import {Check, ExternalLink, Loader2} from 'lucide-react';
 import type {WishItem, WishSectionMeta} from '../data/wishes';
+import {assetUrl} from '../lib/assets';
 import {Sticker} from './Stickers';
 
 interface WishSectionProps {
@@ -30,7 +31,7 @@ const SECTION_STICKERS: Record<
     bottomLeft: '/assets/stickers/safety-pin-heart.png',
     bottomLeftClass: 'w-22 sm:w-26 -bottom-9 -left-8 -rotate-12',
   },
-  wb: {
+  marketplaces: {
     topRight: '/assets/stickers/red-silver-star.png',
     topRightClass: 'w-24 sm:w-28 -top-10 right-4 rotate-12',
     topRightAccent: '/assets/stickers/grunge-cherries.png',
@@ -38,13 +39,13 @@ const SECTION_STICKERS: Record<
     bottomLeft: '/assets/stickers/denim-star.png',
     bottomLeftClass: 'w-20 sm:w-24 -bottom-8 -left-7 -rotate-12',
   },
-  ozon: {
+  farpost: {
     topRight: '/assets/stickers/kiss-print.png',
     topRightClass: 'w-22 sm:w-26 -top-8 right-5 -rotate-6',
     topRightAccent: '/assets/stickers/chrome-pillow-star.png',
     topRightAccentClass: 'w-16 sm:w-20 -top-7 right-32 rotate-12',
-    bottomLeft: '/assets/stickers/saturn.png',
-    bottomLeftClass: 'w-24 sm:w-28 -bottom-9 -left-8 -rotate-6',
+    bottomLeft: '/assets/stickers/red-dice.png',
+    bottomLeftClass: 'w-22 sm:w-24 -bottom-8 -left-7 -rotate-12',
   },
 };
 
@@ -158,7 +159,7 @@ export function WishSection({
                           {item.isPriority && !isReserved && (
                             <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-wine)] whitespace-nowrap">
                               <img
-                                src="/assets/stickers/burgundy-star.png"
+                                src={assetUrl('/assets/stickers/burgundy-star.png')}
                                 alt=""
                                 aria-hidden="true"
                                 className="w-3.5 h-3.5 object-contain"
@@ -266,7 +267,7 @@ export function WishSection({
                 {item.isPriority && !isReserved && (
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-wine)] whitespace-nowrap">
                     <img
-                      src="/assets/stickers/burgundy-star.png"
+                      src={assetUrl('/assets/stickers/burgundy-star.png')}
                       alt=""
                       aria-hidden="true"
                       className="w-3.5 h-3.5 object-contain"

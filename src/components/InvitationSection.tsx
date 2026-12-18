@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {ArrowDown, Maximize2, X} from 'lucide-react';
+import {assetUrl} from '../lib/assets';
 import {CutlineLabel, MaskingTape, Sticker} from './Stickers';
 
 interface InvitationSectionProps {
@@ -7,7 +8,7 @@ interface InvitationSectionProps {
   onJumpToRoadmap: () => void;
 }
 
-const POSTER_URL = '/assets/poster-clean.png';
+const POSTER_URL = assetUrl('/assets/poster-clean.png');
 
 export function InvitationSection({
   onJumpToWishlist,
@@ -18,10 +19,10 @@ export function InvitationSection({
 
   return (
     <section id="invitation" className="relative pt-8 pb-16 sm:pt-12 sm:pb-24">
-      {/* Volumetric chrome INVITATION hero banner + 16 JUN */}
+      {/* Volumetric chrome INVITATION hero banner + 22 JAN */}
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 mb-8 sm:mb-12">
         <div className="flex flex-col items-center text-center">
-          <h1 className="sr-only">INVITATION — 16 JAN</h1>
+          <h1 className="sr-only">INVITATION — 22 JAN</h1>
 
           {/* Clean non-overlapping flanking stars on left and right of INVITATION */}
           <div className="flex items-center justify-center gap-4 sm:gap-7 md:gap-10 w-full">
@@ -41,7 +42,7 @@ export function InvitationSection({
             {!titleImgFailed ? (
               <div className="w-full max-w-[680px] min-w-0 px-1">
                 <img
-                  src="/assets/stickers/invitation-title.png"
+                  src={assetUrl('/assets/stickers/invitation-title.png')}
                   alt="INVITATION"
                   draggable={false}
                   referrerPolicy="no-referrer"
@@ -70,7 +71,7 @@ export function InvitationSection({
           </div>
 
           <p className="heading-wine-glow mt-4 font-display text-2xl sm:text-4xl tracking-[0.14em] text-[var(--color-wine)]">
-            16 JAN
+            22 JAN
           </p>
         </div>
       </div>
@@ -79,14 +80,14 @@ export function InvitationSection({
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
         <div className="cutline-sheet relative rounded-sm p-5 sm:p-10 lg:p-12 overflow-visible">
           <CutlineLabel
-            text="BIRTHDAY EDITION · 16 JAN"
+            text="BIRTHDAY EDITION · 22 JAN"
             className="inline-flex absolute -bottom-2.5 right-6 sm:right-10"
           />
 
           {/* Torn zebra paper corner accent */}
           <div className="pointer-events-none select-none absolute top-0 right-0 w-24 sm:w-32 lg:w-40 overflow-hidden opacity-90">
             <img
-              src="/assets/stickers/zebra-corner.png"
+              src={assetUrl('/assets/stickers/zebra-corner.png')}
               alt=""
               aria-hidden="true"
               draggable={false}
@@ -215,7 +216,7 @@ export function InvitationSection({
                   <div className="py-3 flex items-baseline justify-between gap-4">
                     <dt className="text-[var(--color-ink-muted)] shrink-0">Дата</dt>
                     <dd className="font-mono-tabular font-semibold text-[var(--color-wine)] text-right">
-                      16 JAN
+                      22 января
                     </dd>
                   </div>
                   <div className="py-3 flex items-baseline justify-between gap-4">
